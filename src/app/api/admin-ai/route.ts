@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureChatTables, type StoredConversation } from "@/lib/chat-store";
-
-const isAuthenticated = (request: NextRequest) =>
-  request.cookies.get("portfolio_admin")?.value === "authenticated";
+import { isAdmin } from "@/lib/admin";
 
 export async function GET(request: NextRequest) {
-  if (!isAuthenticated(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!isAdmin(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const sql = await ensureChatTables();
@@ -24,7 +22,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!isAuthenticated(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!isAdmin(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const { context } = await request.json();
@@ -43,7 +41,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
-  if (!isAuthenticated(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!isAdmin(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Conversation id is required." }, { status: 400 });

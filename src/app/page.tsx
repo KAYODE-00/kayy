@@ -12,17 +12,16 @@ import { useEffect, useState } from "react";
 import { usePortfolio } from "@/components/PortfolioProvider";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import ChatBot from "@/components/Chatbot";
+import { SHOW_TESTIMONIALS, SHOW_EXPERIENCE } from "@/data/flags";
 import {
   SiDocker,
   SiFastapi,
   SiGithub,
-  SiHuggingface,
   SiLangchain,
   SiNextdotjs,
   SiPostgresql,
   SiPython,
   SiReact,
-  SiRedis,
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
@@ -37,9 +36,7 @@ const ENGINEERING_TOOLS = [
   { name: "Python", icon: SiPython },
   { name: "FastAPI", icon: SiFastapi },
   { name: "LangChain", icon: SiLangchain },
-  { name: "Hugging Face", icon: SiHuggingface },
   { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Redis", icon: SiRedis },
   { name: "Supabase", icon: SiSupabase },
   { name: "Docker", icon: SiDocker },
   { name: "GitHub", icon: SiGithub },
@@ -342,27 +339,31 @@ export default function Home() {
         </div>
       </div>
       {/* Testimonials */}
-      <div className="flex flex-col gap-5">
-        <p className="float-left text-2xl md:text-3xl">
-          {about.testimonialsTitle}
-        </p>
-        <div className="min-w-0 flex-1">
-          <div className="mt-12 flex-1">
-            <TestimonialSlider />
+      {SHOW_TESTIMONIALS && (
+        <div className="flex flex-col gap-5">
+          <p className="float-left text-2xl md:text-3xl">
+            {about.testimonialsTitle}
+          </p>
+          <div className="min-w-0 flex-1">
+            <div className="mt-12 flex-1">
+              <TestimonialSlider />
+            </div>
           </div>
         </div>
-      </div>
+      )}
       {/* Experience */}
-      <div className="flex flex-col gap-5">
-        <p className="float-left text-2xl md:text-3xl">
-          {about.experienceSectionTitle}
-        </p>
-        <div className="min-w-0 flex-1">
-          <div className="mt-12 flex-1">
-            <TestimonialSlider items={workExperience} reverse />
+      {SHOW_EXPERIENCE && (
+        <div className="flex flex-col gap-5">
+          <p className="float-left text-2xl md:text-3xl">
+            {about.experienceSectionTitle}
+          </p>
+          <div className="min-w-0 flex-1">
+            <div className="mt-12 flex-1">
+              <TestimonialSlider items={workExperience} reverse />
+            </div>
           </div>
         </div>
-      </div>
+      )}
       {/* GITHUB CONTRIBUTION GRAPH */}
       <motion.div
         variants={fadeUp}

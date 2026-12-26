@@ -25,6 +25,23 @@ const fadeUp = {
   },
 };
 
+const missingProjectImages = new Set([
+  "/webcrate.png",
+  "/projects/project3.png",
+  "/scribly.png",
+]);
+
+const isRealUrl = (url: unknown) =>
+  typeof url === "string" &&
+  url.trim() !== "" &&
+  url.trim() !== "#" &&
+  /^https?:\/\//i.test(url.trim());
+
+const hasProjectImage = (image: unknown) =>
+  typeof image === "string" &&
+  image.trim() !== "" &&
+  !missingProjectImages.has(image.trim());
+
 export default function Work() {
   const { projects } = usePortfolio();
   const [current, setCurrent] = useState(0);
@@ -280,18 +297,28 @@ export default function Work() {
 
                 {/* Image */}
                 <div className="relative overflow-hidden rounded-2xl bg-zinc-900">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover"
-                  />
+                  {hasProjectImage(project.image) ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={`${project.title} image placeholder`}
+                      className="h-full min-h-[300px] w-full bg-zinc-900"
+                    />
+                  )}
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  {hasProjectImage(project.image) && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  )}
 
                   <div className="absolute bottom-6 left-6 flex gap-4">
-                    {project.live && (
+                    {isRealUrl(project.live) && (
                       <a
-                        href={project.live}
+                        href={project.live as string}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black transition hover:scale-105"
@@ -300,9 +327,9 @@ export default function Work() {
                       </a>
                     )}
 
-                    {project.github && (
+                    {isRealUrl(project.github) && (
                       <a
-                        href={project.github}
+                        href={project.github as string}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white hover:text-black"

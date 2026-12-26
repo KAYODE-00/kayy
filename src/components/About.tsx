@@ -27,7 +27,7 @@ export default function About() {
 
         <div className="mt-6 space-y-5 text-[0.95rem] leading-8 text-zinc-400 md:text-lg">
           <p>I&apos;m a <span className="font-semibold text-white">software and AI engineer</span>{about.description}</p>
-          <p>I build production-ready web applications and AI features that solve useful problems. My AI work focuses on retrieval-augmented generation (RAG), Model Context Protocol (MCP) integrations, practical fine-tuning, and dependable developer workflows—not machine-learning research.</p>
+          <p>I build full-stack products and the AI inside them. My AI work focuses on retrieval-augmented generation (RAG), tool-using agents and evaluation, so answers are grounded in real documents and I can measure quality instead of guessing.</p>
           <p>I care about the full product: clear user experiences, reliable APIs, well-designed data flows, and software that is maintainable after launch.</p>
         </div>
 

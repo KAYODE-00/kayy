@@ -1,8 +1,9 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { NextRequest, NextResponse } from 'next/server';
+import { isAdmin } from '@/lib/admin';
 
 export async function POST(request: NextRequest) {
-  if (request.cookies.get('portfolio_admin')?.value !== 'authenticated') {
+  if (!isAdmin(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

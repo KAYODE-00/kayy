@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function MosaicPortrait({ imageUrl = "/developer.PNG" }: { imageUrl?: string }) {
+export default function MosaicPortrait({ imageUrl = "/developer.png" }: { imageUrl?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

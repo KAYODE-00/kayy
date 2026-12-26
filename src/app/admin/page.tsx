@@ -204,9 +204,9 @@ export default function PortfolioAdmin() {
               </div>
               <div className="md:col-span-2">
                 <label className="text-sm text-gray-400 block mb-2">Mosaic Portrait Image</label>
-                <input value={data.about.portraitImage ?? '/developer.PNG'} onChange={(e) => updateField('about', 'portraitImage', e.target.value)} placeholder="https://cdn.example.com/kayode-portrait.jpg or /developer.PNG" type="url" className="w-full bg-gray-800 p-3 rounded-xl text-sm" />
+                <input value={data.about.portraitImage ?? '/developer.png'} onChange={(e) => updateField('about', 'portraitImage', e.target.value)} placeholder="https://cdn.example.com/kayode-portrait.jpg or /developer.png" type="url" className="w-full bg-gray-800 p-3 rounded-xl text-sm" />
                 <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && uploadFile(e.target.files[0], (url) => updateField('about', 'portraitImage', url))} className="mt-2 w-full text-xs text-gray-400" />
-                <p className="mt-1 text-xs text-gray-500">Paste a CDN URL or a local public path such as /developer.PNG.</p>
+                <p className="mt-1 text-xs text-gray-500">Paste a CDN URL or a local public path such as /developer.png.</p>
               </div>
               <div className="md:col-span-2">
                 <label className="text-sm text-gray-400 block mb-2">Hero Text</label>

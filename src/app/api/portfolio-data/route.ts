@@ -2,8 +2,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
 import { about, stats, testimonials, socials, tools, builds, projects, workExperience } from '@/data/data';
+import { isAdmin } from '@/lib/admin';
 
-const isAuthenticated = (request: NextRequest) => request.cookies.get('portfolio_admin')?.value === 'authenticated';
 const defaultData = { about, stats, testimonials, socials, tools, builds, projects, workExperience };
 
 const getDatabase = () => {
@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!isAuthenticated(request)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  if (!isAdmin(request)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const newData = await request.json();
     const sql = await ensureTable();

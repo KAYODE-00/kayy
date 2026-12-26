@@ -16,6 +16,21 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Environment variables
+
+Configure these environment variables before running or deploying the project:
+
+- `DATABASE_URL`
+- `ADMIN_PASSWORD`
+- `ADMIN_SECRET`
+- `GROQ_API_KEY`
+- `GROQ_MODEL`
+- `EMAIL_USER`
+- `EMAIL_PASS`
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

@@ -20,28 +20,26 @@ import {
   SiFramer,
   SiStripe,
   SiLangchain,
-  SiHuggingface,
   SiPython,
   SiFastapi,
-  SiRedis,
 } from "react-icons/si";
 import { MdEmail } from "react-icons/md";
 
 export const about = {
   name: "Hi, I'm Kayode ",
   description:
-    " who builds production-ready web applications and practical AI products. I specialize in scalable SaaS platforms, RAG systems, MCP integrations, fine-tuning workflows, and clean user experiences.",
+    " who builds full-stack web products and the AI features inside them: RAG document assistants, tool-using agents, and clean interfaces on Next.js, Supabase and Firebase.",
   heroText:
-    " who builds production-ready web applications and practical AI products. I specialize in scalable SaaS platforms, RAG systems, MCP integrations, fine-tuning workflows, and clean user experiences.",
+    " who builds full-stack web products and the AI features inside them: RAG document assistants, tool-using agents, and clean interfaces on Next.js, Supabase and Firebase.",
   aiEngineeringText:
-    "I design AI features that are useful in real products: grounded retrieval, well-scoped agent workflows, tool integrations, and evaluation-minded delivery. I focus on making models dependable, observable, and genuinely helpful for users and teams.",
-  aiEngineeringStack: ["RAG", "MCP", "LangChain", "Hugging Face", "Python", "FastAPI", "PostgreSQL", "Redis"],
+    "I connect language models to real products: retrieval over documents with cited answers, agents that call tools, and tests that show whether the system actually works.",
+  aiEngineeringStack: ["Python", "FastAPI", "RAG", "Chroma", "LangChain", "LangGraph", "LLM APIs", "Evaluation", "Docker", "PostgreSQL"],
   softwareEngineeringText:
-    "I build the foundations around the AI: responsive interfaces, secure APIs, clean databases, authentication, payments, dashboards, and deployment workflows. The goal is software that is fast to use, easy to maintain, and ready to grow.",
-  softwareEngineeringStack: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Docker", "Vercel"],
+    "I build the product around the AI: responsive interfaces, APIs, authentication, databases and deployment, using BaaS platforms like Supabase and Firebase to ship fast.",
+  softwareEngineeringStack: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase", "Firebase", "Vercel"],
   workingStyleText:
     "I like working from the real problem outward. I clarify the user flow, choose the simplest reliable architecture, ship in focused iterations, and keep the product understandable for the people who will maintain it.",
-  portraitImage: "/developer.PNG",
+  portraitImage: "/developer.png",
   aboutCardLabel: "About Me",
   workSectionTitle: "Works",
   workCardLabel: "Projects",
@@ -72,18 +70,8 @@ export const about = {
 };
 
 export const stats = [
-  {
-    number: "3+k",
-    label: "Years Experience",
-  },
-  {
-    number: "3+m.m",
-    label: "SaaS Projects",
-  },
-  {
-    number: "15+fu",
-    label: "Happy Clients",
-  },
+  { number: "3+", label: "Years Building" },
+  { number: "4", label: "Products Shipped" },
 ];
 
 export const testimonials = [
@@ -109,6 +97,7 @@ export const socials = [
   },
   {
     name: "LinkedIn",
+    // TODO real LinkedIn URL
     url: "https://linkedin.com/in/yourusername",
     icon: FaLinkedin,
   },
@@ -119,7 +108,7 @@ export const socials = [
   },
   {
     name: "Email",
-    url: "abdulwahabKayode001@gmail.com",
+    url: "mailto:abdulwahabKayode001@gmail.com",
     icon: MdEmail,
   },
 ];
@@ -142,18 +131,14 @@ export const tools = [
   { name: "Vercel", icon: SiVercel },
   { name: "Framer Motion", icon: SiFramer },
   { name: "LangChain", icon: SiLangchain },
-  { name: "Hugging Face", icon: SiHuggingface },
   { name: "Python", icon: SiPython },
   { name: "FastAPI", icon: SiFastapi },
-  { name: "Redis", icon: SiRedis },
 ];
 
 export const builds = [
   "SaaS Platforms",
   "AI Applications",
   "RAG Systems",
-  "MCP Integrations",
-  "Fine-Tuning Workflows",
   "Admin Dashboards",
   "Business Tools",
   "Click-to-Edit Builders",
@@ -165,6 +150,22 @@ export const builds = [
 ];
 
 export const projects = [
+  {
+    title: "Scribly",
+    type: "personal",
+    image: "/scribly.png",
+    description:
+      "AI writing studio that generates blog posts, emails, product descriptions and captions, with tone control and rewriting.",
+    problem:
+      "Turns a rough idea into polished, on-brand content in seconds instead of staring at a blank page.",
+    stack: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+    ],
+    github: "#",
+    live: "#",
+  },
   {
     title: "Webcrate",
     type: "personal",
