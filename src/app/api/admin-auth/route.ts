@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdmin } from '@/lib/admin';
+import { getAdminCookieValue, isAdmin } from '@/lib/admin';
 
 const cookieName = 'portfolio_admin';
 
@@ -10,22 +10,22 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const { password } = await request.json();
   const adminPassword = process.env.ADMIN_PASSWORD;
-  const adminSecret = process.env.ADMIN_SECRET;
 
-  if (!adminPassword) {
+  if (!adminPassword?.trim()) {
     return NextResponse.json({ error: 'ADMIN_PASSWORD is not configured.' }, { status: 500 });
-  }
-
-  if (!adminSecret?.trim()) {
-    return NextResponse.json({ error: 'ADMIN_SECRET is not configured.' }, { status: 500 });
   }
 
   if (password !== adminPassword) {
     return NextResponse.json({ error: 'Incorrect password.' }, { status: 401 });
   }
 
+  const cookieValue = getAdminCookieValue();
+  if (!cookieValue) {
+    return NextResponse.json({ error: 'ADMIN_PASSWORD is not configured.' }, { status: 500 });
+  }
+
   const response = NextResponse.json({ authenticated: true });
-  response.cookies.set(cookieName, adminSecret, {
+  response.cookies.set(cookieName, cookieValue, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
