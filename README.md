@@ -22,7 +22,7 @@ Configure these environment variables before running or deploying the project:
 
 - `DATABASE_URL`
 - `ADMIN_PASSWORD`
-- `ADMIN_SECRET`
+- `ADMIN_SECRET` (optional; if unset, the admin session cookie is signed using `ADMIN_PASSWORD`)
 - `GROQ_API_KEY`
 - `GROQ_MODEL`
 - `EMAIL_USER`
